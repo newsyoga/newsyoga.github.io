@@ -104,6 +104,16 @@
   .card h3 { margin: 0 0 6px; font-size: 18px; }
   .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
   .contact { text-align: center; }
+  .founder { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; background: var(--card); border: 1px solid var(--line);
+             border-radius: 22px; padding: 34px; box-shadow: var(--shadow); max-width: 900px; margin: 0 auto; }
+  .founder .ph { position: relative; width: 150px; height: 150px; }
+  .founder .ph::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; background: var(--grad); }
+  .founder .ph img { position: relative; width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid var(--card); display: block; }
+  .founder .who { font-size: 14px; font-weight: 650; color: var(--muted); letter-spacing: .3px; margin: 0 0 6px; }
+  .founder blockquote { margin: 0 0 14px; font-size: clamp(18px, 2.1vw, 21px); line-height: 1.5; font-weight: 500; }
+  .founder .sig { color: var(--muted); margin: 0 0 20px; }
+  .founder .actions { justify-content: flex-start; }
+  @media (max-width: 640px) { .founder { grid-template-columns: 1fr; text-align: center; padding: 26px; } .founder .ph { margin: 0 auto; } .founder .actions { justify-content: center; } }
   footer { border-top: 1px solid var(--line); padding: 34px 0 44px; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
   footer a { color: var(--muted); margin-left: 18px; }
@@ -180,7 +190,25 @@
     </div>
   </section>
 
-  <section id="contact" class="alt contact">
+  <section id="founder" class="alt">
+    <div class="wrap">
+      <h2>Meet the founder</h2>
+      <p class="sub">Why Productify exists, in his own words.</p>
+      <div class="founder">
+        <div class="ph"><img src="/assets/shantanu-pawar.jpg" alt="Shantanu Pawar, founder of Productify" width="150" height="150" loading="lazy"></div>
+        <div>
+          <p class="who">SHANTANU PAWAR · FOUNDER</p>
+          <blockquote>“I was struggling with phone addiction for years. I tried willpower. I tried deleting apps. None of it lasted. So I started Productify with one mission: turn brain-rot into laser-focused productivity.”</blockquote>
+          <div class="actions">
+            <a class="btn" href="/founder/">Read my story →</a>
+            <a class="btn ghost" href="mailto:shantanu@productify.online">✉️ Email me</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
     <div class="wrap">
       <h2>Get in touch</h2>
       <p class="sub">Questions, ideas or found a bug? We'd love to hear from you.</p>
