@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Productify: Focus &amp; Productivity Apps for Mac</title>
+<meta name="description" content="Productify makes simple, private apps that help you focus and take back your time. Meet SiteBlocker, the free website blocker for Mac.">
+<meta name="author" content="Productify">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://productify.online/">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#4438cc">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Productify">
+<meta property="og:title" content="Productify: Tools that help you focus">
+<meta property="og:description" content="Simple, private apps that help you focus and take back your time. Meet SiteBlocker, the free website blocker for Mac.">
+<meta property="og:url" content="https://productify.online/">
+<meta property="og:image" content="https://productify.online/assets/productify-social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Productify: Tools that help you focus">
+<meta name="twitter:description" content="Simple, private apps that help you focus. Meet SiteBlocker for Mac.">
+<meta name="twitter:image" content="https://productify.online/assets/productify-social-preview.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://productify.online/#org",
+      "name": "Productify",
+      "url": "https://productify.online/",
+      "logo": "https://productify.online/assets/productify-logo.png",
+      "description": "Productify makes simple, private apps that help people focus and take back their time.",
+      "sameAs": ["https://github.com/newsyoga/siteblocker"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://productify.online/#website",
+      "url": "https://productify.online/",
+      "name": "Productify",
+      "publisher": { "@id": "https://productify.online/#org" }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #ffffff; --bg2: #f5f5f8; --card: #ffffff; --text: #16161d; --muted: #5d5d6b; --line: rgba(20,20,40,.09);
+    --grad: linear-gradient(135deg, #4438cc 0%, #0d9ea8 100%); --shadow: 0 18px 50px -18px rgba(30,20,90,.35); --link: #4438cc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f0f14; --bg2: #15151d; --card: #1b1b24; --text: #f2f2f7; --muted: #a1a1b2; --line: rgba(255,255,255,.08);
+            --shadow: 0 18px 50px -18px rgba(0,0,0,.8); --link: #8f86ff; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--link); text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header.top { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(180%) blur(16px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 19px; }
+  .brand img { width: 32px; height: 32px; }
+  nav a { color: var(--muted); margin-left: 22px; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; border-radius: 13px; background: var(--grad); color: #fff !important; font-weight: 650; box-shadow: 0 12px 30px -12px rgba(68,56,204,.7); transition: transform .15s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--text) !important; border: 1px solid var(--line); box-shadow: none; }
+  .hero { padding: 96px 0 64px; text-align: center; }
+  .hero img.mark { width: 96px; height: 96px; margin-bottom: 26px; }
+  h1 { font-size: clamp(40px, 6.5vw, 68px); line-height: 1.05; letter-spacing: -1.6px; margin: 0 0 18px; }
+  h1 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 660px; margin: 0 auto 34px; }
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  section { padding: 76px 0; }
+  section.alt { background: var(--bg2); }
+  h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.8px; margin: 0 0 12px; text-align: center; }
+  .sub { text-align: center; color: var(--muted); max-width: 640px; margin: 0 auto 44px; }
+  .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .product { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .product .head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .product .head img { width: 64px; height: 64px; }
+  .product h3 { margin: 0; font-size: 22px; }
+  .tags { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+  .tag { font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+  .product p { color: var(--muted); margin: 0 0 20px; flex: 1; }
+  .product .actions { justify-content: flex-start; }
+  .product.soon { box-shadow: none; border-style: dashed; justify-content: center; align-items: center; text-align: center; min-height: 260px; }
+  .product.soon .plus { width: 56px; height: 56px; border-radius: 16px; border: 2px dashed var(--line); display: grid; place-items: center; font-size: 28px; color: var(--muted); margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .card .ico { width: 42px; height: 42px; border-radius: 12px; background: var(--grad); display: grid; place-items: center; color: #fff; font-size: 20px; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .contact { text-align: center; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0 44px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
+  footer a { color: var(--muted); margin-left: 18px; }
+  @media (max-width: 640px) { nav a:not(.keep) { display: none; } .hero { padding-top: 64px; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Productify home"><img src="/assets/productify-logo.png" alt="Productify logo" width="32" height="32">Productify</a>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="keep" href="/siteblocker/">SiteBlocker</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <img class="mark" src="/assets/productify-logo.png" alt="" width="96" height="96">
+      <h1>Tools that help you<br><span class="grad">focus</span>.</h1>
+      <p class="lead">Productify makes simple, private apps that give you back your time and attention. No accounts, no tracking, nothing in the way, starting with SiteBlocker for Mac.</p>
+      <div class="actions">
+        <a class="btn" href="/siteblocker/">Meet SiteBlocker</a>
+        <a class="btn ghost" href="#products">Our products</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="alt">
+    <div class="wrap">
+      <h2>Our products</h2>
+      <p class="sub">Small, focused apps that do one job really well.</p>
+      <div class="products">
+        <article class="product">
+          <div class="head">
+            <img src="/assets/siteblocker-icon.png" alt="SiteBlocker for Mac app icon" width="64" height="64">
+            <div>
+              <h3>SiteBlocker for Mac</h3>
+              <div class="tags"><span class="tag">macOS 13+</span><span class="tag">Free</span><span class="tag">Apple Silicon &amp; Intel</span></div>
+            </div>
+          </div>
+          <p>A free website blocker for macOS. Block social media, YouTube and over a million adult sites in every browser and app, lock it with a password so it sticks, and plan weekly free time.</p>
+          <div class="actions">
+            <a class="btn" href="/siteblocker/">Learn more</a>
+            <a class="btn ghost" href="https://github.com/newsyoga/siteblocker/releases/latest/download/SiteBlocker.dmg">Download</a>
+          </div>
+        </article>
+        <article class="product soon">
+          <div class="plus">+</div>
+          <h3>More on the way</h3>
+          <p style="flex:0">We're building more tools for focus and productivity.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>What we believe</h2>
+      <p class="sub">Technology should give you time back, not take it.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">🤫</div><h3>Private by design</h3><p>No accounts, no analytics, no ads. Your settings stay on your device.</p></div>
+        <div class="card"><div class="ico">🎯</div><h3>Built to stick</h3><p>Good intentions fade. Our tools are designed to hold when willpower doesn't.</p></div>
+        <div class="card"><div class="ico">⚡</div><h3>Native &amp; lightweight</h3><p>Fast, native apps that respect your computer's battery, memory and attention.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p class="sub">Questions, ideas or found a bug? We'd love to hear from you.</p>
+      <a class="btn ghost" href="https://github.com/newsyoga/siteblocker/issues">Open a support request</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Productify. All rights reserved.</span>
+    <span><a href="/siteblocker/">SiteBlocker</a><a href="https://github.com/newsyoga/siteblocker/releases">Downloads</a><a href="https://github.com/newsyoga/siteblocker/issues">Support</a></span>
+  </div>
+</footer>
+</body>
+</html>
