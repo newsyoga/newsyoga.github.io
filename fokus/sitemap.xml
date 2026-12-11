@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://productify.online/fokus/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <video:video>
+      <video:thumbnail_loc>https://productify.online/fokus/video/fokus-mac-promo-poster.jpg</video:thumbnail_loc>
+      <video:title>Fokus for Mac in 30 seconds</video:title>
+      <video:description>Fokus blocks the sites and apps that pull you out of focus, in every browser and app on your Mac, with a password lock and planned free time.</video:description>
+      <video:content_loc>https://productify.online/fokus/video/fokus-mac-promo.mp4</video:content_loc>
+      <video:duration>31</video:duration>
+    </video:video>
+  </url>
+</urlset>
