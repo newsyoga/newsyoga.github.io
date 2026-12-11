@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fokus for Mac: Block Distractions, Do Your Best Work (Free)</title>
+<meta name="description" content="Fokus is a free focus app for Mac. Block social media, YouTube, news, games and distracting apps in every browser and app, lock it with a password and plan free time. No account, no tracking.">
+<meta name="author" content="Productify">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://productify.online/fokus/">
+<link rel="icon" type="image/png" href="/assets/fokus-icon.png">
+<link rel="apple-touch-icon" href="/assets/fokus-icon.png">
+<meta name="theme-color" content="#db4a17">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Productify">
+<meta property="og:title" content="Fokus for Mac: block distractions, do your best work">
+<meta property="og:description" content="A free focus app for Mac. Block the sites and apps that steal your attention, lock it with a password so it sticks, and plan guilt-free breaks.">
+<meta property="og:url" content="https://productify.online/fokus/">
+<meta property="og:image" content="https://productify.online/assets/fokus-social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fokus for Mac: block distractions, do your best work">
+<meta name="twitter:description" content="A free focus app for Mac. Block distracting sites and apps, lock it with a password, plan free time.">
+<meta name="twitter:image" content="https://productify.online/assets/fokus-social-preview.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Fokus",
+      "alternateName": "SiteBlocker for Mac",
+      "url": "https://productify.online/fokus/",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "macOS 13 or later",
+      "softwareVersion": "1.4.0",
+      "fileSize": "2.5 MB",
+      "downloadUrl": "https://github.com/newsyoga/siteblocker/releases/latest/download/Fokus.dmg",
+      "image": "https://productify.online/assets/fokus-icon.png",
+      "screenshot": "https://productify.online/fokus/screenshots/fokus-mac-choose-distractions.png",
+      "description": "Fokus is a free focus app for Mac. It blocks distracting websites and apps in every browser and app, locks with a password, and lets you plan weekly free time.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "Productify", "url": "https://productify.online/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is Fokus free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Fokus is free to download and use, with no account, no subscription and no ads." } },
+        { "@type": "Question", "name": "Does Fokus block sites in every browser?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Fokus blocks at the system level, so blocked sites stay blocked in Safari, Chrome, Firefox, Brave, Edge, private windows and other apps." } },
+        { "@type": "Question", "name": "Can Fokus block apps as well as websites?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pick apps such as Slack, Discord, WhatsApp or games, and Fokus closes them as soon as they open while focus mode is on." } },
+        { "@type": "Question", "name": "What if I really need a blocked site?", "acceptedAnswer": { "@type": "Answer", "text": "You can pause Fokus or plan weekly free time. If you set a password, unblocking, pausing and turning Fokus off all need it, so you only do it on purpose." } },
+        { "@type": "Question", "name": "Is Fokus the same app as SiteBlocker?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Fokus is the new name of SiteBlocker for Mac. Installing Fokus keeps your blocked sites, apps, password and settings." } },
+        { "@type": "Question", "name": "Does Fokus collect my data?", "acceptedAnswer": { "@type": "Answer", "text": "No. Fokus has no account and no analytics. Your lists and settings stay on your Mac." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #ffffff; --bg2: #fbf6f3; --card: #ffffff; --text: #1a1414; --muted: #635a58; --line: rgba(60,20,10,.10);
+    --grad: linear-gradient(135deg, #f98b2e 0%, #d6295a 100%); --accent: #c2410c;
+    --shadow: 0 20px 50px -20px rgba(120,40,10,.35); --shot-shadow: 0 30px 70px -25px rgba(60,20,10,.45);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121010; --bg2: #191514; --card: #211c1b; --text: #f6f1ef; --muted: #b3a7a3; --line: rgba(255,255,255,.09);
+      --accent: #ff9a5c; --shadow: 0 20px 50px -20px rgba(0,0,0,.8); --shot-shadow: 0 30px 70px -25px rgba(0,0,0,.9);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121010; --bg2: #191514; --card: #211c1b; --text: #f6f1ef; --muted: #b3a7a3; --line: rgba(255,255,255,.09);
+    --accent: #ff9a5c; --shadow: 0 20px 50px -20px rgba(0,0,0,.8); --shot-shadow: 0 30px 70px -25px rgba(0,0,0,.9);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  header.top { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(180%) blur(16px); background: color-mix(in srgb, var(--bg) 84%, transparent); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 750; font-size: 19px; }
+  .brand:hover { text-decoration: none; }
+  .brand img { width: 32px; height: 32px; }
+  .brand small { font-weight: 500; color: var(--muted); font-size: 14px; }
+  nav { display: flex; align-items: center; gap: 22px; }
+  nav a { color: var(--muted); font-size: 15px; }
+  nav a:hover { color: var(--text); text-decoration: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 26px; border-radius: 14px; background: var(--grad); color: #fff !important; font-weight: 650; box-shadow: 0 14px 30px -12px rgba(214,41,90,.65); transition: transform .15s ease; }
+  .btn:hover { transform: translateY(-1px); text-decoration: none; }
+  .btn.small { padding: 8px 16px; border-radius: 10px; font-size: 15px; box-shadow: none; }
+  .btn.ghost { background: transparent; color: var(--text) !important; border: 1px solid var(--line); box-shadow: none; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .hero { padding: 80px 0 40px; text-align: center; }
+  .hero img.icon { width: 112px; height: 112px; margin-bottom: 22px; }
+  .eyebrow { display: inline-block; margin-bottom: 18px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg2); font-size: 14px; color: var(--muted); }
+  h1 { font-size: clamp(38px, 6.6vw, 70px); line-height: 1.04; letter-spacing: -1.8px; margin: 0 0 20px; }
+  .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 700px; margin: 0 auto 32px; }
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
+  .shot { margin: 52px auto 0; max-width: 960px; }
+  .shot img { display: block; width: 100%; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shot-shadow); }
+  section { padding: 76px 0; }
+  section.alt { background: var(--bg2); }
+  h2 { font-size: clamp(28px, 4vw, 42px); letter-spacing: -.8px; line-height: 1.15; margin: 0 0 12px; text-align: center; }
+  .sub { text-align: center; color: var(--muted); max-width: 660px; margin: 0 auto 44px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+  .card .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--grad); display: grid; place-items: center; color: #fff; margin-bottom: 14px; }
+  .card .ico svg { width: 22px; height: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+  .gallery figure { margin: 0; }
+  .gallery img { display: block; width: 100%; border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--card); }
+  .gallery figcaption { margin-top: 12px; color: var(--muted); font-size: 15px; text-align: center; }
+  .gallery .menu img { max-width: 310px; margin: 0 auto; }
+  .steps { max-width: 760px; margin: 0 auto; display: grid; gap: 14px; counter-reset: step; }
+  .step { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .step::before { counter-increment: step; content: counter(step); width: 44px; height: 44px; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 750; display: grid; place-items: center; font-size: 18px; }
+  .step strong { font-size: 17.5px; }
+  .step p { margin: 4px 0 0; color: var(--muted); font-size: 15.5px; }
+  .note { max-width: 760px; margin: 28px auto 0; padding: 20px 24px; border-radius: 16px; border: 1px dashed var(--line); background: var(--card); color: var(--muted); font-size: 15.5px; }
+  .note strong { color: var(--text); }
+  .faq { max-width: 780px; margin: 0 auto; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 650; font-size: 17px; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  .cta { text-align: center; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0 44px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
+  footer nav { gap: 18px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+  @media (max-width: 720px) {
+    nav a.hide-sm { display: none; }
+    .gallery { grid-template-columns: 1fr; }
+    .hero { padding-top: 56px; }
+    section { padding: 56px 0; }
+    .step { grid-template-columns: 36px 1fr; padding: 16px; }
+    .step::before { width: 36px; height: 36px; font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/fokus/" aria-label="Fokus home"><img src="/assets/fokus-icon.png" alt="" width="32" height="32">Fokus <small>by Productify</small></a>
+    <nav>
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#install">Install</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <a class="btn small" href="https://github.com/newsyoga/siteblocker/releases/latest/download/Fokus.dmg">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <img class="icon" src="/assets/fokus-icon.png" alt="Fokus app icon" width="112" height="112">
+      <div><span class="eyebrow">Free for Mac · New name for SiteBlocker</span></div>
+      <h1>Block distractions.<br>Do your <span class="grad">best work</span>.</h1>
+      <p class="lead">Fokus shuts out the sites and apps that steal your attention (social media, video, news and games) in every browser and app on your Mac. Lock it with a password, and your focus holds even when your willpower doesn't.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/newsyoga/siteblocker/releases/latest/download/Fokus.dmg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+          Download Fokus for Mac
+        </a>
+        <a class="btn ghost" href="#features">See what it does</a>
+      </div>
+      <p class="meta">Version 1.4.0 · macOS 13 or later · Apple Silicon &amp; Intel · 2.5 MB · Free, no account</p>
+      <div class="shot">
+        <picture>
+          <source srcset="screenshots/fokus-mac-choose-distractions-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="screenshots/fokus-mac-choose-distractions.png" alt="Fokus for Mac asking 'What pulls you out of focus?' with Social media, Video & streaming, News, Games, Apps and Adult content groups" width="1800" height="1520">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="alt">
+    <div class="wrap">
+      <h2>Built for deep work</h2>
+      <p class="sub">Pick your distractions once. Fokus keeps them out of the way, every day, without you having to fight yourself.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></div>
+          <h3>One-click distraction groups</h3>
+          <p>Social media, video and streaming, news and games are ready to tick. Add any site of your own in seconds.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div>
+          <h3>Blocks apps, not just sites</h3>
+          <p>Slack, Discord, WhatsApp, Steam: whatever pulls you away is closed the moment it opens while focus mode is on.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></div>
+          <h3>Works in every browser</h3>
+          <p>Safari, Chrome, Firefox, Brave, private windows and other apps. The block lives in macOS itself, so there's no extension to switch off.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+          <h3>A password lock that sticks</h3>
+          <p>Unblocking, pausing or turning Fokus off needs your password. Adding a block never does, so getting stricter is always easy.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
+          <h3>Planned free time</h3>
+          <p>Give yourself guilt-free breaks, like one hour on Saturday and Sunday evenings. Everything is blocked again when time is up.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Private and lightweight</h3>
+          <p>No account, no analytics, no ads. A native 2.5 MB app that lives in your menu bar and keeps everything on your Mac.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2>See Fokus at work</h2>
+      <p class="sub">A calm dashboard, a menu bar shortcut, and nothing else in your way.</p>
+      <div class="gallery">
+        <figure>
+          <img src="screenshots/fokus-mac-focus-mode-on.png" alt="Fokus dashboard showing focus mode on with 12 blocked sites, a weekend free-time schedule and 3 blocked apps" width="1800" height="1280" loading="lazy">
+          <figcaption>Focus mode on: every block at a glance</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/fokus-mac-block-apps.png" alt="Fokus blocked apps screen listing Chess, News and TV with Unblock buttons" width="1800" height="1280" loading="lazy">
+          <figcaption>Block distracting apps as well as sites</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/fokus-mac-free-time.png" alt="Fokus free time screen with a weekly break schedule" width="1800" height="1280" loading="lazy">
+          <figcaption>Plan weekly free time</figcaption>
+        </figure>
+        <figure class="menu">
+          <img src="screenshots/fokus-mac-menu-bar.png" alt="Fokus menu bar popover" width="620" height="660" loading="lazy">
+          <figcaption>Always one click away in the menu bar</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="alt">
+    <div class="wrap">
+      <h2>Start focusing in two minutes</h2>
+      <p class="sub">Fokus is free. No sign-up, no trial, no credit card.</p>
+      <div class="steps">
+        <div class="step"><div><strong>Download and drag to Applications</strong><p><a href="https://github.com/newsyoga/siteblocker/releases/latest/download/Fokus.dmg">Download Fokus.dmg</a>, open it, and drag Fokus into Applications.</p></div></div>
+        <div class="step"><div><strong>Allow it to open (first time only)</strong><p>Fokus is not yet notarized by Apple. On macOS 15 and newer, open it once, then go to System Settings → Privacy &amp; Security → <em>Open Anyway</em>. On macOS 13 or 14, right-click the app → Open → Open.</p></div></div>
+        <div class="step"><div><strong>Install the helper</strong><p>Fokus asks for your Mac's password once to install its small background helper. That's what makes blocking work in every browser and app.</p></div></div>
+        <div class="step"><div><strong>Pick your distractions and press Start focusing</strong><p>Tick the groups and apps that pull you away, set a password if you want it to stick, and get to work.</p></div></div>
+      </div>
+      <div class="note"><strong>Using SiteBlocker?</strong> Fokus is its new name. Install Fokus and it keeps your blocked sites, apps, free time and password, and moves the old SiteBlocker app to the Trash. If you set a password, Fokus asks for it once to update its helper.</div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <p class="sub">Can't find your answer? Email <a href="mailto:support@productify.online">support@productify.online</a>.</p>
+      <div class="faq">
+        <details><summary>Is Fokus free?</summary><p>Yes. Fokus is free to download and use, with no account, no subscription and no ads.</p></details>
+        <details><summary>Does it block sites in every browser?</summary><p>Yes. Fokus blocks at the system level, so blocked sites stay blocked in Safari, Chrome, Firefox, Brave, Edge, private windows and other apps.</p></details>
+        <details><summary>Can it block apps as well as websites?</summary><p>Yes. Pick apps such as Slack, Discord, WhatsApp or games, and Fokus closes them as soon as they open while focus mode is on. Finder, System Settings and Fokus itself can't be blocked, so you can always use your Mac.</p></details>
+        <details><summary>What if I really need a blocked site?</summary><p>Pause Fokus for a while, or plan weekly free time. With a password set, unblocking, pausing and turning Fokus off all need it, so you only do it on purpose.</p></details>
+        <details><summary>Can it block adult content too?</summary><p>Yes, if you want it. The optional adult-content filter covers over a million domains and switches on family-safe encrypted DNS. It's off unless you tick it.</p></details>
+        <details><summary>Is Fokus the same app as SiteBlocker?</summary><p>Yes. Fokus is the new name of SiteBlocker for Mac, focused on helping you do your best work. Installing Fokus keeps everything you set up in SiteBlocker.</p></details>
+        <details><summary>Does Fokus collect my data?</summary><p>No. There's no account and no analytics. Your lists and settings stay on your Mac.</p></details>
+        <details><summary>Why does macOS warn me when I first open it?</summary><p>Fokus is not yet notarized by Apple, so macOS asks you to confirm the first time. Follow step 2 above; you only need to do it once.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta alt">
+    <div class="wrap">
+      <h2>Your best work is waiting</h2>
+      <p class="sub">Download Fokus, pick your distractions, and get your attention back.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/newsyoga/siteblocker/releases/latest/download/Fokus.dmg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+          Download Fokus for Mac
+        </a>
+      </div>
+      <p class="meta">Free · macOS 13 or later · <a href="https://github.com/newsyoga/siteblocker/releases">All releases</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 <a href="/">Productify</a>. All rights reserved.</span>
+    <nav><a href="/">Productify</a><a href="/founder/">Founder</a><a href="/siteblocker/">SiteBlocker</a><a href="https://github.com/newsyoga/siteblocker/issues">Report a bug</a><a href="mailto:support@productify.online">support@productify.online</a></nav>
+  </div>
+</footer>
+</body>
+</html>
