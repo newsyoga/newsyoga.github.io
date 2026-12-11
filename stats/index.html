@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Stats</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" type="image/png" href="/assets/fokus-icon.png">
+<style>
+  :root {
+    --bg: #f7f5f4; --surface: #ffffff; --text: #1a1414; --muted: #6b6260; --line: rgba(40,20,10,.10);
+    --bar: #c2410c; --track: rgba(40,20,10,.06); --good: #15803d; --accent: #c2410c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121010; --surface: #1d1918; --text: #f6f1ef; --muted: #ada19d; --line: rgba(255,255,255,.09);
+      --bar: #fb8a4c; --track: rgba(255,255,255,.06); --good: #4ade80; --accent: #fb8a4c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121010; --surface: #1d1918; --text: #f6f1ef; --muted: #ada19d; --line: rgba(255,255,255,.09);
+    --bar: #fb8a4c; --track: rgba(255,255,255,.06); --good: #4ade80; --accent: #fb8a4c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 16px 56px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+  header h1 { margin: 0; font-size: 24px; letter-spacing: -.3px; display: flex; align-items: center; gap: 10px; }
+  header h1 img { width: 30px; height: 30px; }
+  .meta { color: var(--muted); font-size: 13.5px; }
+  button { font: inherit; font-weight: 600; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .tile .label { color: var(--muted); font-size: 13px; font-weight: 600; }
+  .tile .value { font-size: 34px; font-weight: 750; letter-spacing: -.8px; line-height: 1.15; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .tile .note { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .tile .delta { color: var(--good); font-weight: 650; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+  .card h2 { margin: 0 0 4px; font-size: 16px; }
+  .card .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .bars { display: grid; gap: 8px; }
+  .row { display: grid; grid-template-columns: 150px 1fr 64px; align-items: center; gap: 12px; padding: 4px 6px; border-radius: 8px; position: relative; }
+  .row:hover { background: var(--track); }
+  .row .name { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .track { height: 14px; position: relative; }
+  .row .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--bar); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .row .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; }
+  .tip { position: fixed; pointer-events: none; z-index: 5; background: var(--text); color: var(--bg); font-size: 12.5px; padding: 6px 9px; border-radius: 8px; opacity: 0; transition: opacity .1s; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .table-wrap { overflow-x: auto; }
+  .err { color: #b91c1c; background: color-mix(in srgb, #b91c1c 10%, transparent); border-radius: 10px; padding: 12px 14px; margin-bottom: 18px; display: none; }
+  .foot { color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+  a { color: var(--accent); }
+  @media (max-width: 560px) { .row { grid-template-columns: 96px 1fr 52px; gap: 8px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><img src="/assets/fokus-icon.png" alt="" width="30" height="30">Download stats</h1>
+      <div class="meta" id="updated">Loading…</div>
+    </div>
+    <button id="refresh" type="button">Refresh</button>
+  </header>
+
+  <div class="err" id="err"></div>
+
+  <div class="tiles">
+    <div class="tile"><div class="label">Total Mac downloads</div><div class="value" id="t-total">–</div><div class="note" id="t-delta">&nbsp;</div></div>
+    <div class="tile"><div class="label">Fokus.dmg</div><div class="value" id="t-fokus">–</div><div class="note">new name, since 1.4.0</div></div>
+    <div class="tile"><div class="label">SiteBlocker.dmg</div><div class="value" id="t-sb">–</div><div class="note">old name, all versions</div></div>
+    <div class="tile"><div class="label">Latest release</div><div class="value" id="t-latest">–</div><div class="note" id="t-latest-note">&nbsp;</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Downloads by release</h2>
+    <p class="sub">Every DMG in each release, added together.</p>
+    <div class="bars" id="bars" role="img" aria-label="Downloads by release"></div>
+  </div>
+
+  <div class="card">
+    <h2>Every file</h2>
+    <p class="sub">The same numbers as a table.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Release</th><th>File</th><th>Published</th><th class="n">Downloads</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="foot">
+    Counts come live from GitHub (<a href="https://github.com/newsyoga/siteblocker/releases">newsyoga/siteblocker releases</a>) each time this page opens.
+    GitHub counts every completed download of a file, so one person downloading twice counts twice, and bots are included.
+    It doesn't count people who open the app. “Since your last check” is remembered only in this browser.
+    This page isn't linked anywhere and asks search engines not to list it, but anyone with the link can open it. GitHub download numbers are public anyway.
+  </p>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const API = "https://api.github.com/repos/newsyoga/siteblocker/releases?per_page=100";
+const KEY = "productify-stats-last";
+const fmt = n => n.toLocaleString("en-US");
+const $ = id => document.getElementById(id);
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } },
+  set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} }
+};
+const day = s => new Date(s).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const isDmg = a => /\.dmg$/i.test(a.name);
+
+async function load() {
+  $("refresh").disabled = true; $("err").style.display = "none";
+  try {
+    const res = await fetch(API, { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" });
+    if (!res.ok) throw new Error(res.status === 403 ? "GitHub's hourly limit for this network was reached. Try again in a little while." : "GitHub answered " + res.status + ".");
+    const releases = (await res.json()).filter(r => !r.draft).sort((a, b) => new Date(a.published_at) - new Date(b.published_at));
+    render(releases);
+  } catch (e) {
+    $("err").textContent = "Couldn't load the numbers: " + e.message;
+    $("err").style.display = "block";
+    $("updated").textContent = "Not loaded";
+  } finally { $("refresh").disabled = false; }
+}
+
+function render(releases) {
+  let total = 0, fokus = 0, sb = 0;
+  const perRelease = [], rows = [];
+  for (const r of releases) {
+    let sum = 0;
+    for (const a of r.assets.filter(isDmg)) {
+      sum += a.download_count;
+      if (/^fokus/i.test(a.name)) fokus += a.download_count;
+      if (/^siteblocker/i.test(a.name)) sb += a.download_count;
+      rows.push({ tag: r.tag_name, file: a.name, date: r.published_at, n: a.download_count });
+    }
+    total += sum;
+    perRelease.push({ tag: r.tag_name, title: r.name || r.tag_name, date: r.published_at, n: sum });
+  }
+
+  $("t-total").textContent = fmt(total);
+  $("t-fokus").textContent = fmt(fokus);
+  $("t-sb").textContent = fmt(sb);
+  const latest = releases[releases.length - 1];
+  if (latest) {
+    const n = perRelease[perRelease.length - 1].n;
+    $("t-latest").textContent = fmt(n);
+    $("t-latest-note").textContent = latest.tag_name + " · since " + day(latest.published_at);
+  }
+
+  const last = store.get();
+  if (last && typeof last.total === "number") {
+    const d = total - last.total;
+    $("t-delta").innerHTML = (d > 0 ? '<span class="delta">+' + fmt(d) + "</span>" : "No new downloads") + " since your last check (" + new Date(last.at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + ")";
+  } else {
+    $("t-delta").textContent = "First check in this browser";
+  }
+  store.set({ total, at: Date.now() });
+
+  // bar per release, newest first, one hue, scaled to the largest
+  const max = Math.max(1, ...perRelease.map(r => r.n));
+  const bars = $("bars"); bars.innerHTML = "";
+  for (const r of [...perRelease].reverse()) {
+    const row = document.createElement("div"); row.className = "row";
+    row.innerHTML = '<div class="name"></div><div class="track"><div class="fill"></div></div><div class="num"></div>';
+    row.querySelector(".name").textContent = r.tag;
+    row.querySelector(".fill").style.width = (r.n / max * 100) + "%";
+    row.querySelector(".num").textContent = fmt(r.n);
+    row.dataset.tip = r.title + " · " + fmt(r.n) + " downloads · published " + day(r.date);
+    bars.appendChild(row);
+  }
+
+  const tbody = $("rows"); tbody.innerHTML = "";
+  for (const r of rows.reverse()) {
+    const tr = document.createElement("tr");
+    [r.tag, r.file, day(r.date), fmt(r.n)].forEach((v, i) => {
+      const td = document.createElement("td"); td.textContent = v; if (i === 3) td.className = "n"; tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  }
+  $("updated").textContent = "Updated " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + " · live from GitHub";
+}
+
+// hover tooltip on the bars
+const tip = $("tip");
+$("bars").addEventListener("mousemove", e => {
+  const row = e.target.closest(".row");
+  if (!row) { tip.style.opacity = 0; return; }
+  tip.textContent = row.dataset.tip; tip.style.opacity = 1;
+  const x = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+  tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px";
+});
+$("bars").addEventListener("mouseleave", () => { tip.style.opacity = 0; });
+$("refresh").addEventListener("click", load);
+load();
+</script>
+</body>
+</html>
