@@ -46,6 +46,17 @@
       "publisher": { "@type": "Organization", "name": "Productify", "url": "https://productify.online/" }
     },
     {
+      "@type": "VideoObject",
+      "name": "Fokus for Mac in 30 seconds",
+      "description": "Fokus blocks the sites and apps that pull you out of focus, in every browser and app on your Mac, with a password lock and planned free time.",
+      "thumbnailUrl": "https://productify.online/fokus/video/fokus-mac-promo-poster.jpg",
+      "uploadDate": "2026-12-12",
+      "duration": "PT31S",
+      "contentUrl": "https://productify.online/fokus/video/fokus-mac-promo.mp4",
+      "embedUrl": "https://productify.online/fokus/#video",
+      "publisher": { "@type": "Organization", "name": "Productify", "url": "https://productify.online/" }
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "Is Fokus free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Fokus is free to download and use, with no account, no subscription and no ads." } },
@@ -134,6 +145,9 @@
   summary { cursor: pointer; font-weight: 650; font-size: 17px; }
   details p { color: var(--muted); margin: 10px 0 0; }
   .cta { text-align: center; }
+  .video-wrap { max-width: 980px; margin: 0 auto; border-radius: 18px; overflow: hidden; box-shadow: var(--shot-shadow); border: 1px solid var(--line); background: #1a0b0b; }
+  .video-wrap video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .video-links { text-align: center; margin-top: 16px; font-size: 15px; color: var(--muted); }
   footer { border-top: 1px solid var(--line); padding: 34px 0 44px; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
   footer nav { gap: 18px; flex-wrap: wrap; }
@@ -154,6 +168,7 @@
   <div class="wrap">
     <a class="brand" href="/fokus/" aria-label="Fokus home"><img src="/assets/fokus-icon.png" alt="" width="32" height="32">Fokus <small>by Productify</small></a>
     <nav>
+      <a class="hide-sm" href="#video">Video</a>
       <a class="hide-sm" href="#features">Features</a>
       <a class="hide-sm" href="#install">Install</a>
       <a class="hide-sm" href="#faq">FAQ</a>
@@ -174,7 +189,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
           Download Fokus for Mac
         </a>
-        <a class="btn ghost" href="#features">See what it does</a>
+        <a class="btn ghost" href="#video">▶ Watch the 30-second video</a>
       </div>
       <p class="meta">Version 1.4.0 · macOS 13 or later · Apple Silicon &amp; Intel · 2.5 MB · Free, no account</p>
       <div class="shot">
@@ -183,6 +198,20 @@
           <img src="screenshots/fokus-mac-choose-distractions.png" alt="Fokus for Mac asking 'What pulls you out of focus?' with Social media, Video & streaming, News, Games, Apps and Adult content groups" width="1800" height="1520">
         </picture>
       </div>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="wrap">
+      <h2>Fokus in 30 seconds</h2>
+      <p class="sub">Pick your distractions, start focusing, and let Fokus hold the line.</p>
+      <div class="video-wrap">
+        <video controls playsinline muted preload="metadata" poster="video/fokus-mac-promo-poster.jpg" width="1920" height="1080">
+          <source src="video/fokus-mac-promo.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="video/fokus-mac-promo.mp4">Download it</a>.
+        </video>
+      </div>
+      <p class="video-links">Sharing on your phone? <a href="video/fokus-mac-promo-vertical.mp4">Vertical version (9:16)</a></p>
     </div>
   </section>
 
