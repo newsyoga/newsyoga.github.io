@@ -22,7 +22,12 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bot
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:22px;cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 button:focus-visible{outline:3px solid var(--mi);outline-offset:2px}
-.note{color:var(--mut);font-size:14px;margin-left:auto}
+.note{color:var(--mut);font-size:14px}
+button.th{all:unset;cursor:pointer;font:600 13px Inter,sans-serif;color:var(--mut);min-height:44px;display:inline-flex;align-items:center;gap:6px}
+button.th:hover,button.th.on{color:var(--ink)}
+button.th:focus-visible{outline:3px solid var(--mi);outline-offset:2px}
+button.th i{font-style:normal}
+th{padding:0 8px}
 table{width:100%;border-collapse:collapse}
 th{text-align:left;font:600 13px Inter,sans-serif;color:var(--mut);padding:10px 8px;border-bottom:2px solid var(--ink)}
 td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -44,8 +49,8 @@ footer{color:var(--mut);font-size:14px;padding:28px 0 48px}
 <header><div class="hero"><h1>One hook made 236K views. Most stopped near 150.</h1><p>Every Instagram post of scripts 1 to 50, with the first two spoken lines of its hook and its views. Scripts 13 to 21 were posted with 6 to 8 different hooks each, so each version has its own row.</p></div>
 <div class="figs"><div class="fig"><b>236,430</b><span>r15h0, Edwin Locke: the best single post</span></div><div class="fig"><b>6,971</b><span>r49, Sendhil Mullainathan: best of the one-post scripts</span></div><div class="fig"><b id="med"></b><span>median views per post</span></div></div></header>
 <main class="wrap">
-<div class="bar"><button id="bs" aria-pressed="true">By script</button><button id="bv" aria-pressed="false">By views</button><span class="note">Views from the Instagram API, 31 Dec 2026, 21:30 IST. Script 22 was never posted.</span></div>
-<table><thead><tr><th>Script</th><th>Hook (first 2 lines)</th><th>Views</th></tr></thead><tbody id="tb"></tbody></table>
+<div class="bar"><span class="note">Click a column heading to sort; click again to reverse. Views from the Instagram API, 31 Dec 2026, 21:30 IST. Script 22 was never posted.</span></div>
+<table><thead><tr><th><button class="th" data-c="n">Script <i></i></button></th><th><button class="th" data-c="h">Hook (first 2 lines) <i></i></button></th><th><button class="th" data-c="v">Views <i></i></button></th></tr></thead><tbody id="tb"></tbody></table>
 <footer>Bar length uses a square-root scale so the small reels stay visible next to the 236K one. Click a view count to open the reel.</footer>
 </main>
 <script>
@@ -56,19 +61,33 @@ const fmt=n=>n.toLocaleString('en-IN');
 const mx=Math.sqrt(Math.max(...D.map(d=>d.v)));
 const vs=D.map(d=>d.v).sort((a,b)=>a-b);document.getElementById('med').textContent=fmt(vs[Math.floor(vs.length/2)]);
 const tb=document.getElementById('tb');
-function draw(mode){
-  const L=D.slice().sort(mode==='v'?(a,b)=>b.v-a.v:(a,b)=>a.n-b.n||b.v-a.v);
+let col='n',dir=1;
+function cmp(a,b){
+  if(col==='v')return dir*(a.v-b.v);
+  if(col==='h')return dir*(a.h[0]||'').localeCompare(b.h[0]||'');
+  return dir*(a.n-b.n)||b.v-a.v;
+}
+function draw(){
+  const L=D.slice().sort(cmp),grp=col==='n';
   let last=null;
   tb.innerHTML=L.map((d,i)=>{
-    const first=mode!=='v'&&d.n!==last;last=d.n;
+    const first=grp&&d.n!==last;last=d.n;const show=first||!grp;
     const ver=d.k.length>3?d.k.slice(3):'';
-    return `<tr class="${first&&i?'grp':''} ${d.v>=5000?'top':''}"><td class="n">${first||mode==='v'?esc(d.n):''}<small>${esc(ver?'hook '+ver:'')}${d.rep?' repost':''}${(first||mode==='v')&&d.p?'<br>'+esc(d.p):''}</small></td>
+    return `<tr class="${first&&i?'grp':''} ${d.v>=5000?'top':''}"><td class="n">${show?esc(d.n):''}<small>${esc(ver?'hook '+ver:'')}${d.rep?' repost':''}${show&&d.p?'<br>'+esc(d.p):''}</small></td>
     <td><div class="h1">${esc(d.h[0]||'')}</div><div class="h2">${esc(d.h[1]||'')}</div>${d.o?`<span class="os">On screen: ${esc(d.o)}</span>`:''}</td>
     <td class="v"><div class="vn"><a href="${esc(d.u)}">${fmt(d.v)}</a></div><div class="track"><div class="fill" style="width:${(Math.sqrt(d.v)/mx*100).toFixed(1)}%"></div></div><div class="sub">${fmt(d.l)} likes, ${fmt(d.s)} saves</div></td></tr>`;
   }).join('');
-  document.getElementById('bs').setAttribute('aria-pressed',mode!=='v');document.getElementById('bv').setAttribute('aria-pressed',mode==='v');
+  for(const b of document.querySelectorAll('button.th')){
+    const on=b.dataset.c===col;b.classList.toggle('on',on);
+    b.querySelector('i').textContent=on?(dir>0?'\u25B2':'\u25BC'):'';
+    b.closest('th').setAttribute('aria-sort',on?(dir>0?'ascending':'descending'):'none');
+  }
 }
-document.getElementById('bs').onclick=()=>draw('s');document.getElementById('bv').onclick=()=>draw('v');
-draw('s');
+for(const b of document.querySelectorAll('button.th'))b.onclick=()=>{
+  const c=b.dataset.c;
+  if(c===col)dir=-dir;else{col=c;dir=c==='v'?-1:1;}
+  draw();
+};
+draw();
 }
 </script></body></html>
