@@ -49,15 +49,28 @@ td.sc{width:6.5em}
 .top .vn{color:var(--mi)}
 tr.grp td{border-top:1px solid var(--ink)}
 .sub{font-size:13px;color:var(--mut)}
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--ink);margin-top:28px;overflow-x:auto}
+.tabs button{border:0;border-radius:0;background:none;color:var(--mut);font:700 18px "Space Grotesk",sans-serif;padding:10px 18px;min-height:52px;border-bottom:4px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tabs button small{font:400 13px Inter,sans-serif;margin-left:6px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--mi)}
+.tag{display:inline-block;margin-top:4px;font-size:12px;padding:0 6px;border:1px solid var(--line);border-radius:4px;color:var(--mut)}
+#t2 td.sc{width:9em}
 footer{color:var(--mut);font-size:14px;padding:28px 0 48px}
 @media(max-width:600px){table{font-size:14px}td.n{width:4.2em;font-size:17px}td.v{width:34%}.hero,.figs{padding:24px 18px}}
 </style></head><body>
 <header><div class="hero"><h1>One hook made 236K views. Most stopped near 150.</h1><p>Every Instagram post of scripts 1 to 50, with the first two spoken lines of its hook and its views. Scripts 13 to 21 were posted with 6 to 8 different hooks each, so each version has its own row.</p></div>
 <div class="figs"><div class="fig"><b>236,430</b><span>r15h0, Edwin Locke: the best single post</span></div><div class="fig"><b>6,971</b><span>r49, Sendhil Mullainathan: best of the one-post scripts</span></div><div class="fig"><b id="med"></b><span>median views per post</span></div></div></header>
 <main class="wrap">
+<nav class="tabs" role="tablist"><button role="tab" id="tab-posted" data-t="posted">Posted <small>scripts 1-50, 105 posts</small></button><button role="tab" id="tab-not-posted" data-t="not-posted">Not posted <small>scripts 83-100</small></button></nav>
 <p class="legend"><b>Social (S) score, 1 to 10</b>: the S (social currency) of STEPPS. It asks whether sharing or retelling this hook makes the viewer look smart and well-informed. 1 = it only shows a personal problem or says nothing yet ("salary 20 tareekh tak khatam"). 10 = a named study with a surprising fact the viewer can repeat to friends ("successful log zyada mehnat nahi karte"). Scores are my judgement of the first 2 lines, not measured data.</p>
+<section id="p-posted">
 <div class="bar"><span class="note">Click a column heading to sort; click again to reverse. Views from the Instagram API, 31 Dec 2026, 21:30 IST. Script 22 was never posted.</span></div>
-<table><thead><tr><th><button class="th" data-c="n">Script <i></i></button></th><th><button class="th" data-c="h">Hook (first 2 lines) <i></i></button></th><th><button class="th" data-c="sc">Social (S) <i></i></button></th><th><button class="th" data-c="v">Views <i></i></button></th><th><button class="th" data-c="l">Likes <i></i></button></th><th><button class="th" data-c="s">Saves <i></i></button></th></tr></thead><tbody id="tb"></tbody></table>
+<table id="t1"><thead><tr><th><button class="th" data-c="n">Script <i></i></button></th><th><button class="th" data-c="h">Hook (first 2 lines) <i></i></button></th><th><button class="th" data-c="sc">Social (S) <i></i></button></th><th><button class="th" data-c="v">Views <i></i></button></th><th><button class="th" data-c="l">Likes <i></i></button></th><th><button class="th" data-c="s">Saves <i></i></button></th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+<section id="p-not-posted" hidden>
+<div class="bar"><span class="note">Scripts 83 to 100: written, not posted yet. 81 and 82 are already posted (31 Dec), so they are not in this list. Click a heading to sort.</span></div>
+<table id="t2"><thead><tr><th><button class="th" data-c="n">Script <i></i></button></th><th><button class="th" data-c="h">Hook (first 2 lines) <i></i></button></th><th><button class="th" data-c="sc">Social (S) <i></i></button></th></tr></thead><tbody id="tb2"></tbody></table>
+</section>
 <footer>Bar length uses a square-root scale so the small reels stay visible next to the 236K one. Click a view count to open the reel.</footer>
 </main>
 <script>
@@ -87,17 +100,46 @@ function draw(){
     <td><div class="h1">${esc(d.h[0]||'')}</div><div class="h2">${esc(d.h[1]||'')}</div>${d.o?`<span class="os">On screen: ${esc(d.o)}</span>`:''}</td>
     <td class="sc"><div class="pill">${esc(d.sc)}<small> / 10</small></div><div class="track"><div class="fill" style="width:${d.sc*10}%"></div></div></td><td class="v"><div class="vn"><a href="${esc(d.u)}">${fmt(d.v)}</a></div><div class="track"><div class="fill" style="width:${(Math.sqrt(d.v)/mx*100).toFixed(1)}%"></div></div></td><td class="num">${fmt(d.l)}</td><td class="num">${fmt(d.s)}</td></tr>`;
   }).join('');
-  for(const b of document.querySelectorAll('button.th')){
+  for(const b of document.querySelectorAll('#t1 button.th')){
     const on=b.dataset.c===col;b.classList.toggle('on',on);
     b.querySelector('i').textContent=on?(dir>0?'\u25B2':'\u25BC'):'';
     b.closest('th').setAttribute('aria-sort',on?(dir>0?'ascending':'descending'):'none');
   }
 }
-for(const b of document.querySelectorAll('button.th'))b.onclick=()=>{
+for(const b of document.querySelectorAll('#t1 button.th'))b.onclick=()=>{
   const c=b.dataset.c;
   if(c===col)dir=-dir;else{col=c;dir=(c==='n'||c==='h')?1:-1;}
   draw();
 };
 draw();
+const NP=[{"n": 83, "p": "Atul Gawande", "t": "ek page ki checklist", "h": ["Checklist se chalne wale doctor, sabse zyada jaan bachaate hai", "Is doctor ne Delhi samet 8 shehron ke hospitals mein research karke pata lagaya"], "o": "1 PAGE = AADHI MAUT?", "sc": 7, "st": "line 2 first"}, {"n": 84, "p": "David Dunning", "t": "shak karne wale sahi", "h": ["Sabse confident log sabse kam jaante hai", "Is doctor ne 30 saal research karke pata lagaya"], "o": "SABSE CONFIDENT = SABSE KAM JAANTE?", "sc": 8, "st": "line 2 first"}, {"n": 85, "p": "Sheena Iyengar", "t": "24 jam vs 6 jam", "h": ["Zyada options wale log sabse kam faisla le paate hai", "Is doctor ne 25 saal choice pe research karke pata lagaya"], "o": "ZYADA OPTIONS = ZERO FAISLA?", "sc": 8, "st": "line 2 first"}, {"n": 86, "p": "Howard Friedman", "t": "zimmedar log lamba jeete", "h": ["Bindaas mauj masti wale log jaldi mar jaate hai", "Is doctor ne 1,500 bachchon ko poori zindagi track karke pata lagaya"], "o": "BINDAAS = JALDI MAUT?", "sc": 6, "st": "line 2 first"}, {"n": 87, "p": "Brené Brown", "t": "kamzori dikhane ki himmat", "h": ["Apni kamzori dikhane wale log sabse zyada pyaar paate hai", "Is doctor ne 6 saal, hazaron logon ki kahaniyan sunke pata lagaya"], "o": "KAMZORI DIKHAO, PYAAR PAAO?", "sc": 5, "st": "line 2 first"}, {"n": 88, "p": "Amy Wrzesniewski", "t": "cleaners ki job crafting", "h": ["Chhoti naukri wale log hi kaam ka asli maza lete hai", "Is professor ne hospital ke safai karne walon pe research karke pata lagaya"], "o": "CHHOTI NAUKRI, ASLI MAZA?", "sc": 5, "st": "line 2 first"}, {"n": 89, "p": "Daniel Kahneman", "t": "peak aur end", "h": ["Zyada dard sehne wale log, use kam bura yaad rakhte hai", "Is Nobel prize jeetne wale doctor ne dard aur yaadon pe research karke pata lagaya"], "o": "ZYADA DARD, KAM BURA?", "sc": 7, "st": "line 2 first"}, {"n": 90, "p": "I-Min Lee", "t": "10,000 steps zaroori nahi", "h": ["10,000 steps chalne wale log extra mehnat barbaad karte hai", "Is doctor ne 16,000 aurton pe research karke pata lagaya"], "o": "10,000 STEPS = BEKAAR MEHNAT?", "sc": 7, "st": "line 2 first"}, {"n": 91, "p": "Benjamin Jones", "t": "founders ki umar 45", "h": ["Is doctor ne 20 lakh company founders pe research karke pata lagaya", "ki late shuru karne wale log sabse badi company banate hai"], "o": "LATE SHURU = BADI COMPANY?", "sc": 8, "st": "old style"}, {"n": 92, "p": "Terrance Odean", "t": "zyada trading, kam kamaai", "h": ["Is doctor ne 6 saal ke asli brokerage accounts pe research karke pata lagaya", "ki sabse zyada trading karne wale log sabse kam kamaate hai"], "o": "ZYADA TRADING = KAM PAISA?", "sc": 7, "st": "old style"}, {"n": 93, "p": "Raj Chetty", "t": "lost Einsteins", "h": ["Is professor ne 12 lakh inventors ka data dekh ke pata lagaya", "ki gareeb ghar ke hoshiyaar bachche Einstein banne se chook jaate hai"], "o": "HOSHIYAAR, PAR EINSTEIN NAHI?", "sc": 6, "st": "old style"}, {"n": 94, "p": "Alan Krueger", "t": "college ka naam nahi, himmat", "h": ["Is doctor ne students ki kamaai 20 saal track karke pata lagaya", "ki top college se reject hue bachche, wahan padhne walon jitna kamaate hai"], "o": "REJECT HUE, PHIR BHI BARABAR?", "sc": 7, "st": "old style"}, {"n": 95, "p": "Jeffrey Grossman", "t": "roz ki neend, marks", "h": ["Is MIT professor ne 100 students ki neend poore semester track karke pata lagaya", "ki late sone wale bachche kam number laate hai"], "o": "LATE SONE WALE = KAM NUMBER?", "sc": 6, "st": "old style"}, {"n": 96, "p": "James Blumenthal", "t": "exercise vs dawai", "h": ["Is doctor ne depression ke 150 mareezon pe research karke pata lagaya", "ki pasina bahaane wale log udaasi se jaldi bahar aate hai"], "o": "PASINA = DAWAI JITNA?", "sc": 6, "st": "old style"}, {"n": 97, "p": "Dashun Wang", "t": "near miss, aage nikle", "h": ["Is doctor ne hazaaron naye scientists ka data dekh ke pata lagaya", "ki pehli baar haarne wale log, jeetne walon se aage nikal jaate hai"], "o": "HAARNE WALE AAGE?", "sc": 7, "st": "old style"}, {"n": 98, "p": "Karthik Muralidharan", "t": "Delhi ke bachche, apna level", "h": ["Is doctor ne Delhi ke 600 sarkari school ke bachchon pe research karke pata lagaya", "ki peeche reh gaye bachche, doosron se double tez seekh gaye"], "o": "PEECHE WALE DOUBLE TEZ?", "sc": 6, "st": "old style"}, {"n": 99, "p": "Steven Levitt", "t": "sikka uchhalo, badlo", "h": ["Is professor ne 20,000 logon ke bade faisle track karke pata lagaya", "ki sikka uchhal ke faisla lene wale log zyada khush rehte hai"], "o": "SIKKA UCHHALO, KHUSH RAHO?", "sc": 7, "st": "old style"}, {"n": 100, "p": "Marina Milyavskaya", "t": "willpower nahi, temptation hatao", "h": ["Is professor ne 150 students ko poore semester track karke pata lagaya", "ki kamzor willpower wale log zyada goals poore karte hai"], "o": "KAMZOR WILLPOWER = ZYADA GOALS?", "sc": 7, "st": "old style"}];
+const tb2=document.getElementById('tb2');let c2='n',d2=1;
+function draw2(){
+  const L=NP.slice().sort((a,b)=>c2==='sc'?d2*(a.sc-b.sc)||a.n-b.n:c2==='h'?d2*(a.h[0]||'').localeCompare(b.h[0]||''):d2*(a.n-b.n));
+  tb2.innerHTML=L.map(d=>`<tr><td class="n">${esc(d.n)}<small>${esc(d.p)}<br><span class="tag">${esc(d.st)}</span></small></td>
+    <td><div class="h1">${esc(d.h[0]||'')}</div><div class="h2">${esc(d.h[1]||'')}</div>${d.o?`<span class="os">On screen: ${esc(d.o)}</span>`:''}</td>
+    <td class="sc"><div class="pill">${esc(d.sc)}<small> / 10</small></div><div class="track"><div class="fill" style="width:${d.sc*10}%"></div></div></td></tr>`).join('');
+  for(const b of document.querySelectorAll('#t2 button.th')){
+    const on=b.dataset.c===c2;b.classList.toggle('on',on);
+    b.querySelector('i').textContent=on?(d2>0?'\u25B2':'\u25BC'):'';
+    b.closest('th').setAttribute('aria-sort',on?(d2>0?'ascending':'descending'):'none');
+  }
+}
+for(const b of document.querySelectorAll('#t2 button.th'))b.onclick=()=>{
+  const c=b.dataset.c;
+  if(c===c2)d2=-d2;else{c2=c;d2=c==='sc'?-1:1;}
+  draw2();
+};
+draw2();
+function show(t){
+  if(t!=='not-posted')t='posted';
+  for(const x of ['posted','not-posted']){
+    document.getElementById('p-'+x).hidden=x!==t;
+    document.getElementById('tab-'+x).setAttribute('aria-selected',x===t);
+  }
+}
+for(const b of document.querySelectorAll('.tabs button'))b.onclick=()=>{location.hash=b.dataset.t;show(b.dataset.t);};
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
 }
 </script></body></html>
